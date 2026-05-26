@@ -1,0 +1,21 @@
+name: "Export Game APK"
+on: [push]
+
+jobs:
+  export_game:
+    runs-on: ubuntu-latest
+    name: Export Game to APK
+    steps:
+    - name: checkout
+      uses: actions/checkout@v3
+
+    - name: unzip project
+      run: unzip BallJumpGame.zip -d ./project
+
+    - name: export game
+      uses: firebelley/godot-export@v5.2.0
+      with:
+        godot_executable_download_url: https://github.com/godotengine/godot/releases/download/4.3-stable/Godot_v4.3-stable_linux.x86_64.zip
+        export_templates_download_url: https://github.com/godotengine/godot/releases/download/4.3-stable/Godot_v4.3-stable_export_templates.tpz
+        relative_project_path: ./project
+        archive_output: true
